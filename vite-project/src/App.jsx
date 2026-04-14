@@ -1,12 +1,55 @@
 import './App.css'
+import { useState } from 'react'
 
 function App() {
   const products = [
-    { id: 1, name: 'Proteína Whey Gold', price: '$899 MXN', image: 'https://via.placeholder.com/250x200?text=Proteina' },
-    { id: 2, name: 'Creatina Monohidratada', price: '$499 MXN', image: 'https://via.placeholder.com/250x200?text=Creatina' },
-    { id: 3, name: 'Pre Entreno Xtreme', price: '$649 MXN', image: 'https://via.placeholder.com/250x200?text=Pre+Entreno' },
-    { id: 4, name: 'Vitaminas Premium', price: '$299 MXN', image: 'https://via.placeholder.com/250x200?text=Vitaminas' },
+    { id: 1, name: 'Proteína Whey Gold', price: 899, image: 'https://via.placeholder.com/250x200?text=Proteina' },
+    { id: 2, name: 'Creatina Monohidratada', price: 499, image: 'https://via.placeholder.com/250x200?text=Creatina' },
+    { id: 3, name: 'Pre Entreno Xtreme', price: 649, image: 'https://via.placeholder.com/250x200?text=Pre+Entreno' },
+    { id: 4, name: 'Vitaminas Premium', price: 299, image: 'https://via.placeholder.com/250x200?text=Vitaminas' },
   ]
+
+  const [cart, setCart] = useState([])
+
+  const addToCart = (product) => {
+    const existingProduct = cart.find((item) => item.id === product.id)
+
+    if (existingProduct) {
+      const updatedCart = cart.map((item) =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
+      setCart(updatedCart)
+    } else {
+      setCart([...cart, { ...product, quantity: 1 }])
+    }
+  }
+
+  const removeFromCart = (id) => {
+    const updatedCart = cart.filter((item) => item.id !== id)
+    setCart(updatedCart)
+  }
+
+  const increaseQuantity = (id) => {
+    const updatedCart = cart.map((item) =>
+      item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+    )
+    setCart(updatedCart)
+  }
+
+  const decreaseQuantity = (id) => {
+    const updatedCart = cart
+      .map((item) =>
+        item.id === id ? { ...item, quantity: item.quantity - 1 } : item
+      )
+      .filter((item) => item.quantity > 0)
+
+    setCart(updatedCart)
+  }
+
+  const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0)
+  const totalPrice = cart.reduce((acc, item) => acc + item.price * item.quantity, 0)
 
   return (
     <div className="app">
@@ -38,11 +81,40 @@ function App() {
             <div className="card" key={product.id}>
               <img src={product.image} alt={product.name} />
               <h3>{product.name}</h3>
-              <p>{product.price}</p>
-              <button>Agregar al carrito</button>
+              <p>${product.price} MXN</p>
+              <button onClick={() => addToCart(product)}>Agregar al carrito</button>
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="cart-section">
+        <h2>Carrito de compras ({totalItems})</h2>
+
+        {cart.length === 0 ? (
+          <p className="empty-cart">Tu carrito está vacío.</p>
+        ) : (
+          <div className="cart-container">
+            {cart.map((item) => (
+              <div className="cart-item" key={item.id}>
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>${item.price} MXN c/u</p>
+                  <p>Cantidad: {item.quantity}</p>
+                  <p>Subtotal: ${item.price * item.quantity} MXN</p>
+                </div>
+
+                <div className="cart-actions">
+                  <button onClick={() => increaseQuantity(item.id)}>+</button>
+                  <button onClick={() => decreaseQuantity(item.id)}>-</button>
+                  <button onClick={() => removeFromCart(item.id)}>Eliminar</button>
+                </div>
+              </div>
+            ))}
+
+            <h3 className="cart-total">Total: ${totalPrice} MXN</h3>
+          </div>
+        )}
       </section>
 
       <section className="about" id="nosotros">
