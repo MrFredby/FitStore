@@ -2,13 +2,32 @@ import './App.css'
 import { useState } from 'react'
 
 function App() {
-  const products = [
-    { id: 1, name: 'Proteína Whey Gold', price: 899, image: 'https://via.placeholder.com/250x200?text=Proteina' },
-    { id: 2, name: 'Creatina Monohidratada', price: 499, image: 'https://via.placeholder.com/250x200?text=Creatina' },
-    { id: 3, name: 'Pre Entreno Xtreme', price: 649, image: 'https://via.placeholder.com/250x200?text=Pre+Entreno' },
-    { id: 4, name: 'Vitaminas Premium', price: 299, image: 'https://via.placeholder.com/250x200?text=Vitaminas' },
-  ]
-
+const products = [
+  {
+    id: 1,
+    name: 'Proteína Whey Gold',
+    price: 899,
+    image: 'https://images.unsplash.com/photo-1579722821273-0f6c1b6a79b2?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 2,
+    name: 'Creatina Monohidratada',
+    price: 499,
+    image: 'https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 3,
+    name: 'Pre Entreno Xtreme',
+    price: 649,
+    image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 4,
+    name: 'Vitaminas Premium',
+    price: 299,
+    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80'
+  },
+]
   const [cart, setCart] = useState([])
 
   const addToCart = (product) => {
@@ -117,13 +136,14 @@ function App() {
         )}
       </section>
 
-      <section className="about" id="nosotros">
-        <h2>Sobre nosotros</h2>
-        <p>
-          En FitSTORE trabajamos para ofrecerte suplementos de alta calidad
-          para mejorar tu rendimiento, recuperación y bienestar.
-        </p>
-      </section>
+<section className="about">
+  <h2>¿Por qué elegir FitSTORE?</h2>
+  <p>
+    En FitSTORE encuentras suplementos diseñados para ayudarte a rendir mejor,
+    recuperarte más rápido y alcanzar tus metas con una experiencia de compra
+    moderna, clara y confiable.
+  </p>
+</section>
 
       <footer className="footer" id="contacto">
         <h3>Contacto</h3>
